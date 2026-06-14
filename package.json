@@ -1,0 +1,78 @@
+{
+  "name": "ai-file-tracker",
+  "displayName": "AI File Tracker",
+  "description": "Automatically tracks and reveals files being edited by AI - switches active editor and scrolls to the modified line in real-time",
+  "version": "0.0.1",
+  "publisher": "ai-file-tracker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ai-file-tracker/ai-file-tracker"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "tracker",
+    "auto-switch",
+    "file-watcher",
+    "copilot"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-file-tracker.toggle",
+        "title": "AI File Tracker: Toggle Auto-Track"
+      }
+    ],
+    "configuration": {
+      "title": "AI File Tracker",
+      "properties": {
+        "aiFileTracker.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable AI File Tracker"
+        },
+        "aiFileTracker.debounceDelay": {
+          "type": "number",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Delay in milliseconds before switching to the changed file (debounce)"
+        },
+        "aiFileTracker.highlightLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight the modified line when switching to a file"
+        },
+        "aiFileTracker.scrollBehavior": {
+          "type": "string",
+          "enum": [
+            "center",
+            "top"
+          ],
+          "default": "center",
+          "description": "How to scroll to the modified line: 'center' places it in the middle, 'top' places it at the top"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
